@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 export default function Profile() {
   const [results, setResults] = useState([]);
-  
+const hasWonTournament = localStorage.getItem('imangucu_tournament_won') === 'true';
   // Читаем данные напрямую из localStorage
   const displayEmail = localStorage.getItem('imangucu_display_email') || 'Колдонуучу';
   const isAdmin = localStorage.getItem('imangucu_is_admin') === 'true';
@@ -20,10 +20,13 @@ export default function Profile() {
 
   return (
     <div className="space-y-6 text-center pt-4 max-w-md mx-auto px-4">
-      {/* Аватарка */}
-      <div className="w-20 h-20 bg-emerald-600 text-white rounded-full mx-auto flex items-center justify-center text-2xl font-bold uppercase relative">
+      <div className="w-20 h-20 bg-emerald-600 text-white rounded-full mx-auto flex items-center justify-center text-2xl font-bold relative">
         {displayEmail[0]}
-        {isAdmin && <span className="absolute -top-1 -right-1 text-xl">👑</span>}
+        {hasWonTournament && (
+          <div className="absolute -bottom-1 -right-1 bg-yellow-400 p-1 rounded-full border-2 border-white">
+            <Trophy size={16} className="text-white" />
+          </div>
+        )}
       </div>
 
       {/* Имейл */}
@@ -34,8 +37,8 @@ export default function Profile() {
 
       {/* Админ панель */}
       {isAdmin && (
-        <button 
-          onClick={() => window.location.href = '/admin'} 
+        <button
+          onClick={() => window.location.href = '/admin'}
           className="w-full bg-slate-900 text-white py-4 font-bold rounded-lg text-[10px] uppercase tracking-widest"
         >
           ⚙️ Панель управления
@@ -58,8 +61,8 @@ export default function Profile() {
       </div>
 
       {/* Выход */}
-      <button 
-        onClick={handleLogout} 
+      <button
+        onClick={handleLogout}
         className="text-[10px] font-bold text-red-500 uppercase tracking-widest hover:underline"
       >
         Чыгуу
