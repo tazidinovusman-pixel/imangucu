@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-
+import { allQuestionsPol } from '../data/quizData';
 import { Trophy, Heart, Play, Timer } from 'lucide-react';
 const allQuizzesData = [
   {
@@ -116,7 +116,7 @@ const allQuizzesData = [
   }
 ];
 const allQuestionsPool = [
- 
+
   { question_text: "Пайгамбардын (САВ) эң улуу кызы ким?", options: ["Фатима", "Зейнеп", "Рукая", "Умму Гулсум"], correct_option_index: 1 },
   { question_text: "Исламдагы биринчи муэдзин ким?", options: ["Билал", "Абдуллах ибн Зейд", "Саад ибн Аби Ваккас", "Абу Хурайра"], correct_option_index: 0 },
   { question_text: "Худайбия келишиминде мусулман тараптан кол койгон сахаба?", options: ["Али", "Осман", "Омар", "Абу Бакр"], correct_option_index: 0 },
@@ -142,7 +142,15 @@ export default function Home() {
   const [lives, setLives] = useState(3);
   const [finished, setFinished] = useState(false);
   const [timeLeft, setTimeLeft] = useState(120);
-
+const startAlphabetQuiz = () => {
+    // allQuestionsPol массивин колдонобуз
+    setQuestions(allQuestionsPol); 
+    setLives(3);
+    setCurrentIndex(0);
+    setTimeLeft(120);
+    setFinished(false);
+    setInTournament(true);
+  };
   useEffect(() => {
     if (inTournament && timeLeft > 0 && !finished) {
       const timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
@@ -211,9 +219,9 @@ export default function Home() {
             </h2>
             <div className="space-y-3">
               {currentQ.options.map((opt, i) => (
-                <button 
-                  key={i} 
-                  onClick={() => handleAnswer(i)} 
+                <button
+                  key={i}
+                  onClick={() => handleAnswer(i)}
                   className="w-full p-4 bg-white border border-emerald-100 rounded-xl text-left hover:bg-emerald-50 transition-colors shadow-sm"
                 >
                   {opt}
@@ -228,13 +236,30 @@ export default function Home() {
 
   // Башкы экран
   return (
-    <div className="space-y-4 p-4">
-      <div className="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 rounded-2xl shadow-md">
-        <h2 className="text-xl font-bold mb-1">Ислам Турнири</h2>
-        <p className="text-sm opacity-90 mb-4">100 суроо, ар бирине 2 мүнөт, 3 өмүр.</p>
-        <button onClick={startTournament} className="bg-white text-emerald-700 px-6 py-2 rounded-full font-bold flex items-center gap-2">
-          <Play size={18} /> Турнирди баштоо
-        </button>
+    <div>
+      <div className="space-y-4 p-4">
+        <div className="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 rounded-2xl shadow-md">
+          <h2 className="text-xl font-bold mb-1">Ислам Турнири</h2>
+          <p className="text-sm opacity-90 mb-4">100 суроо, ар бирине 2 мүнөт, 3 өмүр.</p>
+          <button onClick={startTournament} className="bg-white text-emerald-700 px-6 py-2 rounded-full font-bold flex items-center gap-2">
+            <Play size={18} /> Турнирди баштоо
+          </button>
+        </div>
+      </div>
+      <div className="p-4">
+        <h3 className="font-bold text-slate-700 mb-3">Араб алфавитин үйрөнүү</h3>
+        <div 
+          onClick={startAlphabetQuiz} // Бул жерге функцияны койдук
+          className="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm flex items-center justify-between cursor-pointer hover:bg-emerald-50 transition-all"
+        >
+          <div className="flex items-center gap-4">
+            <div className="bg-orange-100 p-3 rounded-xl text-orange-600 font-bold text-lg">ا</div>
+            <div>
+              <h4 className="font-bold text-slate-800">Тамгаларды жаттоо</h4>
+              <p className="text-xs text-slate-500">Араб тамгаларын таануу</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

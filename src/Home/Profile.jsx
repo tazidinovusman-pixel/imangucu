@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-
+import { Trophy, Heart, Play, Timer } from 'lucide-react'; // Trophy бул жерде болушу шарт!
 export default function Profile() {
   const [results, setResults] = useState([]);
 const hasWonTournament = localStorage.getItem('imangucu_tournament_won') === 'true';
